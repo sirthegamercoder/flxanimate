@@ -221,8 +221,6 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 			m[1] = mx[1];
 			m[4] = mx[2];
 			m[5] = mx[3];
-			m[12] = mx[4];
-			m[13] = mx[5];
 		}
 		else if (m3d != null)
 		{
@@ -239,8 +237,11 @@ class FlxElement extends FlxObject implements IFlxDestroyable
 		var pos = symbol ? element.SI.bitmap.POS : element.ASI.POS;
 		if (pos == null) pos = {x: 0, y: 0};
 
-		return new FlxElement((symbol) ? element.SI.bitmap.N : element.ASI.N, params, 
-			new FlxMatrix(m[0], m[1], m[4], m[5], m[12] + pos.x, m[13] + pos.y));
+		return new FlxElement(
+			(symbol) ? element.SI.bitmap.N : element.ASI.N,
+			params,
+			new FlxMatrix(m[0], m[1], m[2], m[3], m[4] + pos.x, m[5] + pos.y)
+		);
 	}
 
 	function set_bitmap(value:String)

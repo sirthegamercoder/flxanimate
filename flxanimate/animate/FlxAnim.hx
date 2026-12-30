@@ -350,6 +350,8 @@ class FlxAnim implements IFlxDestroyable
             curFrame = Reverse ? Frame - length : Frame;
 
 		resume();
+
+		curSymbol.fireCallbacks();
 	}
 
 	/**
@@ -420,17 +422,15 @@ class FlxAnim implements IFlxDestroyable
 
 		_tick += elapsed * timeScale #if (flixel >= "5.5.0") * FlxG.animationTimeScale #end;
 
-
 		var safety = 0;
 		while (_tick > frameDelay && safety < 10)
 		{
 			(reversed) ? curFrame-- : curFrame++;
 			onFrame.dispatch(curFrame);
+			curSymbol.fireCallbacks();
 			_tick -= frameDelay;
 			safety++;
 		}
-		curSymbol.fireCallbacks();
-
 
 		if (loopType != SingleFrame && curFrame == (reversed ? 0 : length - 1))
 		{

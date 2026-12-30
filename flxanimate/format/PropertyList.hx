@@ -88,21 +88,24 @@ class PropertyList
 				value = parseDate(node.innerData);
 
 			case 'string':
-				var thing:Dynamic = node.innerData;
+				var thing:String = node.innerData;
 				if (thing == null || thing.length == 0) return "";
 				if (thing.charAt(0) == "{")
 				{
 					thing = StringTools.replace(thing, "{", "");
 					thing = StringTools.replace(thing, "}", "");
-					var parts = thing.split(",");
+					var parts:Array<String> = thing.split(",");
 					var floats:Array<Float> = [];
 					for (part in parts)
 					{
 						floats.push(Std.parseFloat(StringTools.trim(part)));
 					}
-					thing = floats;
+					value = floats;
 				}
-				value = thing;
+				else
+				{
+					value = thing;
+				}
 			case 'data':
 				value = node.innerData;
 
